@@ -168,6 +168,8 @@ class QuoteRequestPageDependencyProvider extends AbstractBundleDependencyProvide
     }
 
     /**
+     * @api
+     *
      * @return array<\SprykerShop\Yves\QuoteRequestPageExtension\Dependency\Plugin\QuoteRequestFormMetadataFieldPluginInterface>
      */
     protected function getQuoteRequestFormMetadataFieldPlugins(): array
