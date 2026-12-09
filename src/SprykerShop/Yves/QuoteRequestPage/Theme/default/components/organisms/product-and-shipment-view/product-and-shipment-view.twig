@@ -29,6 +29,7 @@
 
     {% block productList %}
         {% set cartItems = data.items | filter(item => item.configuredBundleItem is not defined or item.configuredBundleItem is empty) %}
+        {% set customerItemNumberWidget = findWidget('CustomerItemNumberBatchWidget', [cartItems]) %}
 
         {% block productListInner %}
             {% for cartItem in cartItems %}
@@ -36,6 +37,7 @@
                     {% embed molecule('product-cart-item', 'CartPage') ignore missing with {
                         data: {
                             product: cartItem,
+                            customerItemNumber: customerItemNumberWidget ? (customerItemNumberWidget.customerItemNumbers[cartItem.id] | default(null)) : null,
                         },
                         embed: {
                             priceMode: data.quote.priceMode,
